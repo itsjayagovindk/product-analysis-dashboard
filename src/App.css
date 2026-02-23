@@ -1,38 +1,779 @@
-.App {
-  text-align: center;
+/* =====================================================
+   1. RESET + BASE
+===================================================== */
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: #f8fafc;
+  color: #111827;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.dark {
+  background: #0f172a;
+  color: #e5e7eb;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.dark body {
+  background: #0f172a;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* =====================================================
+   2. HEADER
+===================================================== */
+
+/* =====================================================
+   HEADER — MODERN POLISH
+===================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  height: 64px;
+
+  background: linear-gradient(
+    to right,
+    #7f1d1d,
+    #991b1b
+  );
+
+  color: white;
+
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  justify-content: space-between;
+
+  padding: 0 24px;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.dark .header {
+  background: linear-gradient(
+    to right,
+    #0f172a,
+    #1e293b
+  );
+
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+
+  flex: 1;
+}
+
+.hamburger {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  background: #fff;
+  color: #7f1d1d;
+  border: 1px solid #7f1d1d;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.theme-toggle:hover {
+  background: #7f1d1d;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.dark .theme-toggle {
+  background: #1e293b;
+  color: #fecaca;
+  border: 1px solid #7f1d1d;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.dark .theme-toggle:hover {
+  background: #991b1b;
+}
+
+/* =====================================================
+   3. MAIN LAYOUT
+===================================================== */
+
+.main-content {
+  padding: 20px;
+}
+
+/* =====================================================
+   4. SEARCH BAR + FILTERS
+===================================================== */
+
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.search-bar {
+  position: relative;
+  display: flex;
+  width: 700px;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  background: white
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+/* ===== FILTER BUTTON CLEAN FIX ===== */
+
+.filter-btn {
+  background: #7f1d1d;
+  color: white;
+  border: none;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-left: 1px solid rgba(255,255,255,0.2);
+
+  border-radius: 0; /* remove weird edges */
+}
+
+.filter-btn:hover {
+  background: #991b1b;
+}
+
+.dark .filter-btn {
+  background: #7f1d1d;
+  border-left: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Portal dropdown */
+
+.filter-dropdown-portal {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  color: #111827;
+}
+
+.filter-dropdown-portal label {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-dropdown-portal label:hover {
+  background: rgba(127,29,29,0.08);
+}
+
+.dark .search-bar {
+  background: #0f172a;
+}
+
+.dark .search-bar input {
+  background: #1e293b;
+  color: #e5e7eb;
+}
+
+/* ===== FILTER PORTAL DARK MODE (NEW) ===== */
+
+.filter-dropdown-portal.dark-mode {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e5e7eb;
+}
+
+.filter-dropdown-portal.dark-mode label:hover {
+  background: rgba(153,27,27,0.25);
+}
+
+.filter-dropdown-portal.dark-mode input {
+  accent-color: #7f1d1d;
+}
+
+/* =====================================================
+   5. KPI CARDS
+===================================================== */
+
+.cards-row {
+  display: flex;
+  justify-content: center; /* center cards */
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 10px;
+  min-width: 180px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+
+  display: flex;
+  flex-direction: column;   /* stack vertically */
+  align-items: center;      /* center horizontally */
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.dark .card {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+/* =====================================================
+   6. CHARTS
+===================================================== */
+
+.charts-section-wrapper {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 30px;
+  background: white;
+}
+
+.dark .charts-section-wrapper {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.chart-box {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.dark .chart-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+/* Tooltip */
+
+.chart-tooltip {
+  background: white;
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid #7f1d1d;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  font-size: 13px;
+}
+
+.dark .chart-tooltip {
+  background: #1e293b;
+  border: 1px solid #991b1b;
+  color: #e5e7eb;
+}
+
+/* =====================================================
+   MODERN PRODUCTS TABLE
+===================================================== */
+
+.table-container {
+  background: white;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  overflow-x: auto;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+/* Header */
+
+.products-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: #f8fafc;
+  padding: 14px 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dark .products-table thead th {
+  background: #0f172a;
+}
+
+/* Rows */
+
+.products-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+/* Rounded corners */
+
+.products-table thead th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.products-table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.products-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+
+.products-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
+}
+
+/* Row hover */
+
+.products-table tbody tr:hover {
+  background: rgba(127,29,29,0.05);
+}
+
+/* Title column accent */
+
+.products-table tbody td:nth-child(2) {
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+/* Image styling */
+
+.products-table img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* =====================================================
+   DARK MODE TABLE
+===================================================== */
+
+.dark .table-container {
+  background: #1e293b;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.dark .products-table thead th {
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+}
+
+.dark .products-table tbody td {
+  border-bottom: 1px solid #334155;
+}
+
+.dark .products-table tbody tr:hover {
+  background: rgba(127,29,29,0.15);
+}
+
+.dark .products-table tbody td:nth-child(2) {
+  color: #fecaca;
+}
+
+/* =====================================================
+   8. SIDEBAR
+===================================================== */
+
+/* ===== SIDEBAR DRAWER — FIXED SLIDE ===== */
+
+.sidebar-drawer {
+  position: fixed;
+  top: 60px;
+  left: 0;
+
+  width: 240px;
+  height: calc(100% - 60px);
+
+  background: #f9fafb;
+  padding: 15px;
+
+  transform: translateX(-100%); /* fully hidden */
+
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  overflow-y: auto;
+  z-index: 2000;
+
+  box-shadow: 8px 0 24px rgba(0,0,0,0.25);
+}
+
+.sidebar-drawer.open {
+  transform: translateX(0);
+  left: 0;
+}
+
+.sidebar-drawer button {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #e5e7eb;
+  color: #111827;
+  text-align: left;
+}
+
+.sidebar-drawer button:hover {
+  background: #7f1d1d;
+  color: white;
+}
+
+.dark .sidebar-drawer {
+  background: #1e293b;
+  box-shadow: 8px 0 30px rgba(0,0,0,0.6);
+}
+
+.sidebar-drawer.open {
+  left: 0;
+  transform: translateX(0.5px);
+}
+
+.dark .sidebar-drawer button {
+  background: #334155;
+  color: #e5e7eb;
+}
+
+.dark .sidebar-drawer button:hover {
+  background: #991b1b;
+}
+
+/* =====================================================
+   9. MODAL
+===================================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.modal-box {
+  background: white;
+  width: 700px;
+  max-width: 90%;
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+.dark .modal-box {
+  background: #1e293b;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #7f1d1d;
+  color: white;
+  padding: 6px 10px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  background: #f1f5f9;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.dark .modal-image {
+  background: #1e293b;
+}
+
+.modal-table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.modal-table td {
+  border: 1px solid #e5e7eb;
+  padding: 8px;
+}
+
+.dark .modal-table td {
+  border: 1px solid #334155;
+}
+
+.modal-link {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.modal-link a {
+  background: #7f1d1d;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+/* =====================================================
+   10. MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .search-bar {
+    width: 100%;
   }
+}
+
+@media (max-width: 768px) {
+
+  .cards-row {
+    justify-content: space-between;
+  }
+
+  .card {
+    flex: 1 1 calc(50% - 10px); /* 2 per row */
+    max-width: none;
+  }
+
+}
+
+/* =====================================================
+   PAGINATION CONTAINER
+===================================================== */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  background: white;
+  border: 1px solid #e5e7eb;
+
+  padding: 10px 18px;
+  border-radius: 999px;
+
+  width: fit-content;
+  margin: 24px auto;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Dark mode */
+
+.dark .pagination {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* =====================================================
+   PAGINATION BUTTONS
+===================================================== */
+
+.pagination button {
+  background: #7f1d1d;
+  color: white;
+  border: none;
+
+  padding: 8px 16px;
+  border-radius: 999px;
+
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover {
+  background: #991b1b;
+  transform: translateY(-1px);
+}
+
+/* Disabled state */
+
+.pagination button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Dark mode */
+
+.dark .pagination button:disabled {
+  background: #475569;
+}
+
+/* =====================================================
+   MOBILE HEADER TITLE FIX
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .header-title {
+    font-size: 16px;
+    text-align: center;
+    white-space: normal; /* allow wrapping */
+    line-height: 1.2;
+    padding: 0 10px;
+  }
+
+}
+
+/* =====================================================
+   FILTER DROPDOWN MOBILE FIX
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .filter-dropdown-portal {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+  }
+
+}
+
+/* =====================================================
+   HAMBURGER LABEL — MATCH HEADER TITLE
+===================================================== */
+
+.hamburger-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.hamburger-label {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Hide label on mobile */
+
+@media (max-width: 768px) {
+  .hamburger-label {
+    display: none;
+  }
+}
+
+body {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.dark body {
+  background: radial-gradient(circle at top, #1e293b, #020617);
+}
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.dark .card:hover {
+  box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+}
+
+.chart-box {
+  transition: box-shadow 0.25s ease;
+}
+
+.chart-box:hover {
+  box-shadow: 0 10px 30px rgba(127,29,29,0.25);
+}
+
+.card strong {
+  font-size: 18px;
+}
+
+.sidebar-drawer button.active {
+  border-left: 4px solid #7f1d1d;
+  background: rgba(127,29,29,0.08);
+}
+
+.dark .sidebar-drawer button.active {
+  background: rgba(127,29,29,0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.main-content {
+  padding: 28px;
+}
+
+.pagination-pill {
+  backdrop-filter: blur(6px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+* {
+  transition: background 0.2s ease, color 0.2s ease, border 0.2s ease;
+}
+
+.dark .charts-section-wrapper {
+  background: linear-gradient(180deg, #1e293b, #0f172a);
 }
